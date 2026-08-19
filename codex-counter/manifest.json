@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Codex Counter",
+  "version": "0.1.0",
+  "description": "Shows approximate token count, cache timer, and local session/weekly usage bars on Codex pages.",
+  "action": { "default_title": "Codex Counter" },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "css": ["src/styles.css"],
+      "js": [
+        "src/content/constants.js",
+        "src/content/tokens.js",
+        "src/content/usage.js",
+        "src/content/ui.js",
+        "src/content/main.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
